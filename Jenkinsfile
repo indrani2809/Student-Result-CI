@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     stages {
-        stage('Checkout') {
+        stage('Checkout SCM') {
             steps {
                 git branch: 'main',
                     url: 'https://github.com/indrani2809/Student-Result-CI.git'
@@ -11,13 +11,13 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'python -m pip install pytest'
+                bat '"C:/Users/indrani/AppData/Local/Programs/Python/Python312/python.exe" -m pip install pytest'
             }
         }
 
         stage('Unit Testing') {
             steps {
-                bat 'python -m pytest test_result.py -v'
+                bat '"C:/Users/indrani/AppData/Local/Programs/Python/Python312/python.exe" -m pytest -v'
             }
         }
     }
