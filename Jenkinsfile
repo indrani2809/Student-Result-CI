@@ -8,8 +8,6 @@ pipeline {
                     url: 'https://github.com/indrani2809/Student-Result-CI.git'
             }
         }
-    }
-}
 
         stage('Install Dependencies') {
             steps {
@@ -19,7 +17,7 @@ pipeline {
 
         stage('Unit Testing') {
             steps {
-                bat 'python -m pytest -v'
+                bat 'python -m pytest test_result.py -v'
             }
         }
     }
@@ -28,9 +26,8 @@ pipeline {
         success {
             echo 'All unit tests passed successfully!'
         }
-
         failure {
-            echo 'Unit testing failed!'
+            echo 'Build failed. Check the console output.'
         }
     }
 }
