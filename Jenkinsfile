@@ -5,9 +5,11 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                url: https://github.com/indrani2809/Student-Result-CI.git
+                    url: 'https://github.com/indrani2809/Student-Result-CI.git'
             }
         }
+    }
+}
 
         stage('Install Dependencies') {
             steps {
